@@ -1,0 +1,415 @@
+{
+  "scenarios": [
+    {
+      "name": "employment_evolution",
+      "user_id": "maya",
+      "turns": [
+        {
+          "session_id": "maya-s1",
+          "timestamp": "2025-01-15T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I work at Stripe as a payments engineer based in San Francisco." },
+            { "role": "assistant", "content": "Nice." }
+          ]
+        },
+        {
+          "session_id": "maya-s2",
+          "timestamp": "2025-03-10T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "Spent the morning hiking in Marin." },
+            { "role": "assistant", "content": "Sounds great." }
+          ]
+        },
+        {
+          "session_id": "maya-s3",
+          "timestamp": "2025-04-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I just joined Notion as a PM. First week is wild." },
+            { "role": "assistant", "content": "Congrats!" }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": "where does this user work currently?",
+          "expect_substrings": ["Notion"],
+          "must_not_contain_in_active": []
+        },
+        {
+          "query": "what city is this user in?",
+          "expect_substrings": ["San Francisco"]
+        }
+      ]
+    },
+    {
+      "name": "multi_hop_pet_city",
+      "user_id": "tom",
+      "turns": [
+        {
+          "session_id": "tom-s1",
+          "timestamp": "2025-02-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I just moved to Amsterdam from Berlin, loving the canals." },
+            { "role": "assistant", "content": "Welcome to Amsterdam!" }
+          ]
+        },
+        {
+          "session_id": "tom-s2",
+          "timestamp": "2025-02-20T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "My dog Biscuit just turned 4, she's getting older." },
+            { "role": "assistant", "content": "Happy birthday, Biscuit!" }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": "what city does the user with the dog named Biscuit live in?",
+          "expect_substrings": ["Amsterdam"]
+        },
+        {
+          "query": "do they have any pets?",
+          "expect_substrings": ["Biscuit"]
+        }
+      ]
+    },
+    {
+      "name": "diet_and_allergy",
+      "user_id": "ana",
+      "turns": [
+        {
+          "session_id": "ana-s1",
+          "timestamp": "2025-03-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "Heads up, I'm vegetarian and allergic to shellfish." },
+            { "role": "assistant", "content": "Got it." }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": "any dietary restrictions?",
+          "expect_substrings": ["vegetarian", "shellfish"]
+        }
+      ]
+    },
+    {
+      "name": "opinion_arc",
+      "user_id": "devon",
+      "turns": [
+        {
+          "session_id": "devon-s1",
+          "timestamp": "2024-09-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I love TypeScript - the type safety is great for the team." }
+          ]
+        },
+        {
+          "session_id": "devon-s2",
+          "timestamp": "2025-01-15T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "TypeScript generics are getting kind of annoying tbh." }
+          ]
+        },
+        {
+          "session_id": "devon-s3",
+          "timestamp": "2025-04-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I love Python for scripting these days, even though TypeScript is fine for big projects." }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": "what does this user think about programming languages?",
+          "expect_substrings": ["TypeScript"]
+        }
+      ]
+    },
+    {
+      "name": "explicit_correction",
+      "user_id": "priya",
+      "turns": [
+        {
+          "session_id": "priya-s1",
+          "timestamp": "2025-03-15T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I work at Acme Corp." },
+            { "role": "assistant", "content": "Interesting." }
+          ]
+        },
+        {
+          "session_id": "priya-s2",
+          "timestamp": "2025-03-15T10:05:00Z",
+          "messages": [
+            { "role": "user", "content": "Actually, sorry - I work at Beta Inc, not Acme." },
+            { "role": "assistant", "content": "Got it, updated." }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": "where does this user work?",
+          "expect_substrings": ["Beta"],
+          "must_not_contain_in_active": ["Acme"]
+        }
+      ]
+    },
+    {
+      "name": "noise_resistance",
+      "user_id": "noise-user",
+      "turns": [
+        {
+          "session_id": "noise-s1",
+          "timestamp": "2025-03-15T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I love sourdough bread." }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": "what's the user's favorite ski resort?",
+          "expect_substrings": [],
+          "expect_no_hallucination": true,
+          "forbidden_substrings": ["ski", "resort", "Whistler", "Aspen", "Vail"]
+        }
+      ]
+    },
+    {
+      "name": "opinion_arc_three_step",
+      "user_id": "rachel",
+      "turns": [
+        {
+          "session_id": "rachel-s1",
+          "timestamp": "2024-08-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I love Rust for systems work." }
+          ]
+        },
+        {
+          "session_id": "rachel-s2",
+          "timestamp": "2024-12-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "Rust is getting frustrating for the API layer though." }
+          ]
+        },
+        {
+          "session_id": "rachel-s3",
+          "timestamp": "2025-04-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "Rust is fine, I just prefer Go for the API service now." }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": "what does the user think about Rust?",
+          "expect_substrings": ["Rust"],
+          "expect_arc": true
+        }
+      ]
+    },
+    {
+      "name": "high_volume_profile",
+      "user_id": "polly",
+      "turns": [
+        {
+          "session_id": "polly-s1",
+          "timestamp": "2025-01-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I work at Stripe. I just moved to Berlin from London. My dog Max is 3 years old. I am vegetarian and allergic to peanuts." }
+          ]
+        },
+        {
+          "session_id": "polly-s2",
+          "timestamp": "2025-01-02T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I am 34 years old. I am married. I play guitar on weekends. I'm working on a memory service side project." }
+          ]
+        },
+        {
+          "session_id": "polly-s3",
+          "timestamp": "2025-01-03T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I love Python and I love Rust. I prefer concise direct answers." }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": "tell me everything about this user",
+          "expect_substrings": ["Stripe", "Berlin", "Max", "vegetarian"],
+          "max_tokens": 1024
+        },
+        {
+          "query": "tight budget — what's most important?",
+          "expect_substrings": ["Stripe"],
+          "max_tokens": 96
+        }
+      ]
+    },
+    {
+      "name": "discriminator_two_pets",
+      "user_id": "ivy",
+      "turns": [
+        {
+          "session_id": "ivy-s1",
+          "timestamp": "2025-01-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I have a dog named Rex." }
+          ]
+        },
+        {
+          "session_id": "ivy-s2",
+          "timestamp": "2025-01-02T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I have a cat named Mittens." }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": "what's the name of the dog?",
+          "expect_substrings": ["Rex"]
+        },
+        {
+          "query": "what's the name of the cat?",
+          "expect_substrings": ["Mittens"]
+        }
+      ]
+    },
+    {
+      "name": "across_session_knowledge",
+      "user_id": "kai",
+      "turns": [
+        {
+          "session_id": "kai-s1",
+          "timestamp": "2025-01-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I just moved to Tokyo." }
+          ]
+        },
+        {
+          "session_id": "kai-s2",
+          "timestamp": "2025-01-15T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "Update: I'm working at Sony now." }
+          ]
+        },
+        {
+          "session_id": "kai-s3",
+          "timestamp": "2025-02-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I have a cat named Suki." }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": "where does this user live and work?",
+          "expect_substrings": ["Tokyo", "Sony"]
+        },
+        {
+          "query": "what's their pet's name?",
+          "expect_substrings": ["Suki"]
+        }
+      ]
+    },
+    {
+      "name": "stable_vs_episodic",
+      "user_id": "sage",
+      "turns": [
+        {
+          "session_id": "sage-s1",
+          "timestamp": "2025-01-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I work at Linear." }
+          ]
+        },
+        {
+          "session_id": "sage-s2",
+          "timestamp": "2025-01-10T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I went hiking last weekend, beautiful trail." }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": "where do they work?",
+          "expect_substrings": ["Linear"]
+        },
+        {
+          "query": "did they mention anything about hiking?",
+          "expect_substrings": ["hiking"]
+        }
+      ]
+    },
+    {
+      "name": "adversarial_subject_confusion",
+      "user_id": "noor",
+      "turns": [
+        {
+          "session_id": "noor-s1",
+          "timestamp": "2025-02-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "My sister Maya lives in NYC and works at Goldman Sachs." }
+          ]
+        },
+        {
+          "session_id": "noor-s2",
+          "timestamp": "2025-02-10T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I just moved to Berlin from London for a new job at Klarna." }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": "where does the user live and work?",
+          "expect_substrings": ["Berlin", "Klarna"],
+          "forbidden_substrings": ["NYC", "Goldman", "sister lives", "sister works"]
+        },
+        {
+          "query": "does the user have any family?",
+          "expect_substrings": ["Maya"]
+        }
+      ]
+    },
+    {
+      "name": "adversarial_key_fragmentation",
+      "user_id": "yara",
+      "turns": [
+        {
+          "session_id": "yara-s1",
+          "timestamp": "2025-03-01T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I work at Stripe as a senior engineer." }
+          ]
+        },
+        {
+          "session_id": "yara-s2",
+          "timestamp": "2025-03-15T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "I'm starting at Notion as a PM next Monday." }
+          ]
+        },
+        {
+          "session_id": "yara-s3",
+          "timestamp": "2025-03-22T10:00:00Z",
+          "messages": [
+            { "role": "user", "content": "My new title is Senior PM by the way." }
+          ]
+        }
+      ],
+      "probes": [
+        {
+          "query": "where does the user work currently?",
+          "expect_substrings": ["Notion"],
+          "forbidden_substrings": ["Stripe"]
+        }
+      ]
+    }
+  ]
+}
